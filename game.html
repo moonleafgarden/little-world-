@@ -2,123 +2,395 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Little World — Adventure</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="game.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little World — The Lost World</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101710;color:#eee4cc;
+ font-family:'Manrope',sans-serif;
+}
+button{font:inherit;cursor:pointer}
+.hidden{display:none!important}
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:15px 5%;border-bottom:1px solid #5d5034;
+ background:#111b14;
+}
+.brand{font-family:'Cormorant Garamond',serif;font-size:25px}
+.brand small{display:block;font-size:13px;color:#b7a47b}
+.header-right{font-size:12px;letter-spacing:2px;color:#c5b58d}
+main{max-width:1100px;margin:auto;padding:20px 14px 45px}
+.intro{
+ min-height:75vh;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;text-align:center;
+ padding:25px;
+}
+.moon{font-size:52px;color:#d9c99c}
+h1,h2,h3{font-family:'Cormorant Garamond',serif}
+h1{font-size:clamp(42px,8vw,72px);font-weight:500;margin:10px}
+.intro p{max-width:520px;line-height:1.8;color:#c9bea5}
+.gold-button{
+ border:1px solid #b49a63;background:#263629;color:#eee4cc;
+ padding:14px 25px;margin-top:22px;letter-spacing:1px;
+ transition:.2s;
+}
+.gold-button:hover{background:#46533b}
+.game-top{
+ display:flex;justify-content:space-between;gap:12px;
+ align-items:center;margin-bottom:14px;flex-wrap:wrap;
+}
+.chapter{color:#c9b27d;letter-spacing:3px;font-size:11px}
+.task{
+ border:1px solid #756342;background:#202a20;
+ padding:12px 16px;line-height:1.6;font-size:13px;
+}
+.task strong{color:#e5cc91}
+.scene{
+ width:100%;aspect-ratio:16/9;position:relative;
+ background-image:url('mansion-room.png');
+ background-size:100% 100%;background-position:center;
+ border:1px solid #8c7448;
+ box-shadow:0 10px 35px #0009;overflow:hidden;
+}
+.scene:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(0deg,#080b08aa,transparent 35%,#080b0833);
+}
+.hotspot{
+ position:absolute;z-index:2;width:8%;aspect-ratio:1;
+ border:1px solid #e5cb91;border-radius:50%;
+ background:#1b211bbd;color:#f5dfaa;
+ font-size:clamp(15px,3vw,26px);
+ display:grid;place-items:center;
+ box-shadow:0 0 15px #d9b96b66;
+ animation:pulse 2s infinite;
+}
+.hotspot:active{transform:scale(.9)}
+.hotspot.done{border-color:#8eae83;color:#b8d1a9}
+@keyframes pulse{
+ 50%{box-shadow:0 0 24px #e8c87d99}
+}
+#window{left:19%;top:39%}
+#portrait{left:65%;top:18%}
+#desk{left:31%;top:72%}
+#shelf{left:48%;top:35%}
+#door{left:82%;top:49%}
+.scene-label{
+ position:absolute;z-index:3;bottom:10px;left:12px;
+ font-size:11px;color:#e9d7b0;background:#101710b9;
+ padding:7px 10px;
+}
+.bottom-panel{
+ display:grid;grid-template-columns:1fr 1.5fr;
+ gap:12px;margin-top:14px;
+}
+.panel{
+ background:#1a261d;border:1px solid #68583b;padding:14px;
+}
+.panel h3{font-size:22px;margin:0 0 9px}
+.panel p{font-size:12px;color:#c6baa0;line-height:1.6;margin:0}
+.inventory{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.item{
+ border:1px solid #776746;padding:8px 10px;
+ color:#e8d4a6;font-size:11px;
+}
+#message{
+ min-height:55px;font-family:'Cormorant Garamond',serif;
+ font-size:20px;line-height:1.5;color:#e5d4ad;
+}
+.modal{
+ position:fixed;inset:0;z-index:10;background:#000b;
+ display:flex;align-items:center;justify-content:center;
+ padding:18px;
+}
+.modal-card{
+ width:min(480px,100%);max-height:85vh;overflow:auto;
+ background:#20291f;border:1px solid #b39a66;
+ padding:25px;text-align:center;box-shadow:0 15px 50px #000;
+}
+.modal-card h2{font-size:32px;margin:0 0 12px}
+.modal-card p{font-size:14px;line-height:1.8;color:#e0d5bd}
+.modal-card input{
+ width:150px;padding:12px;text-align:center;
+ background:#111a13;border:1px solid #b49a63;
+ color:#fff;font-size:22px;letter-spacing:5px;
+}
+.modal-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.modal-actions button{
+ padding:11px 17px;border:1px solid #a78d59;
+ background:#263629;color:#f1e5c8;
+}
+.close{
+ position:absolute;right:25px;top:18px;
+ color:#eee;background:none;border:0;font-size:30px;
+}
+.hint-button{
+ background:transparent!important;
+ border:1px solid #786541!important;
+ color:#d6c18e!important;
+}
+@media(max-width:600px){
+ header{padding:12px}
+ .brand{font-size:20px}
+ main{padding:14px 9px 35px}
+ .game-top{align-items:flex-start}
+ .task{width:100%}
+ .scene{aspect-ratio:1.15}
+ .hotspot{width:11%;font-size:19px}
+ #window{left:18%;top:37%}
+ #portrait{left:65%;top:18%}
+ #desk{left:29%;top:73%}
+ #shelf{left:48%;top:36%}
+ #door{left:82%;top:49%}
+ .bottom-panel{grid-template-columns:1fr}
+ .scene-label{font-size:9px}
+}
+</style>
 </head>
+
 <body>
-
-<div class="stars"></div>
-<div class="snow"></div>
-
-<header class="topbar">
-    <span>☾ OUR LITTLE WORLD</span>
-    <span class="chapter-label">A LITTLE ADVENTURE</span>
+<header>
+ <div class="brand">☾ Our Little World
+  <small>The Lost World</small>
+ </div>
+ <div class="header-right">AN INTERACTIVE STORY</div>
 </header>
 
 <main>
-    <section class="hero" id="hero">
-        <div class="moon">☾</div>
-        <p class="eyebrow">A WORLD BEYOND THE ORDINARY</p>
+<section class="intro" id="intro">
+ <div class="moon">☾</div>
+ <div class="chapter">CHAPTER ONE</div>
+ <h1>Старый особняк</h1>
+ <p>
+  Ты оказался в странном месте. Здесь каждая вещь
+  хранит чью-то историю, а за закрытой дверью
+  скрывается нечто важное.
+ </p>
+ <p>Исследуй комнату. Собирай предметы. Разгадывай тайны.</p>
+ <button class="gold-button" id="start">Войти в особняк →</button>
+</section>
 
-        <h1>Our Little<br><span>World</span></h1>
+<section id="game" class="hidden">
+ <div class="game-top">
+  <div class="chapter">ГЛАВА I · СТАРЫЙ ОСОБНЯК</div>
+  <div class="task">
+   <strong>ТВОЯ ЗАДАЧА</strong><br>
+   Найти дату, с которой началась наша история.
+  </div>
+ </div>
 
-        <div class="ornament">✧ ───── ❦ ───── ✧</div>
+ <div class="scene">
+  <button class="hotspot" id="window" aria-label="Окно">⌕</button>
+  <button class="hotspot" id="portrait" aria-label="Портрет">⌕</button>
+  <button class="hotspot" id="desk" aria-label="Письмо на столе">⌕</button>
+  <button class="hotspot" id="shelf" aria-label="Книжная полка">⌕</button>
+  <button class="hotspot" id="door" aria-label="Дверь">⌕</button>
+  <div class="scene-label">Нажимай на светящиеся предметы, чтобы исследовать их</div>
+ </div>
 
-        <p class="description">
-            Иногда самые необычные приключения<br>
-            начинаются с одного маленького шага.
-        </p>
-
-        <p class="mystery">
-            «Ты уверен, что готов узнать,<br>
-            что скрывается за этой дверью?»
-        </p>
-
-        <button class="main-button" id="startButton">
-            Начать приключение <span>→</span>
-        </button>
-
-        <p class="small-note">AN ADVENTURE MADE JUST FOR YOU</p>
-    </section>
-
-    <section class="map-screen hidden" id="mapScreen">
-        <p class="eyebrow">CHOOSE YOUR DESTINATION</p>
-        <h2>Карта маленького мира</h2>
-        <p class="map-description">
-            Каждая дверь хранит свою историю.<br>
-            Но не все тайны готовы открыться сразу.
-        </p>
-
-        <div class="map">
-            <button class="location available" data-place="entrance">
-                <span class="location-icon">🏰</span>
-                <span class="location-name">Старый особняк</span>
-                <span class="location-status">ДОСТУПНО</span>
-            </button>
-
-            <button class="location locked" data-place="library">
-                <span class="location-icon">📚</span>
-                <span class="location-name">Странная библиотека</span>
-                <span class="location-status">🔒 ЗАКРЫТО</span>
-            </button>
-
-            <button class="location locked" data-place="garden">
-                <span class="location-icon">🌙</span>
-                <span class="location-name">Забытый сад</span>
-                <span class="location-status">🔒 ЗАКРЫТО</span>
-            </button>
-
-            <button class="location locked" data-place="chaos">
-                <span class="location-icon">🐧</span>
-                <span class="location-name">Комната хаоса</span>
-                <span class="location-status">🔒 ЗАКРЫТО</span>
-            </button>
-
-            <button class="location locked" data-place="final">
-                <span class="location-icon">🎁</span>
-                <span class="location-name">Последняя глава</span>
-                <span class="location-status">🔒 ЗАКРЫТО</span>
-            </button>
-        </div>
-
-        <div class="inventory">
-            <span>✧ ТВОЙ ИНВЕНТАРЬ</span>
-            <div id="inventoryItems">Пока пусто...</div>
-        </div>
-
-        <p class="map-footer">SOMEWHERE BETWEEN THE MOON AND THE STARS ☾</p>
-    </section>
-
-    <section class="room hidden" id="roomScreen">
-        <button class="back-button" id="backButton">← Назад к карте</button>
-
-        <p class="eyebrow">CHAPTER ONE</p>
-        <h2>Старый особняк</h2>
-
-        <div class="room-art">🏰</div>
-
-        <p class="room-text" id="roomText">
-            Перед тобой стоит старый особняк.
-            В окнах мерцает свет, хотя внутри,
-            кажется, никого нет.
-        </p>
-
-        <div class="room-actions">
-            <button class="object-button" id="doorButton">🚪 Осмотреть дверь</button>
-            <button class="object-button" id="windowButton">🪟 Заглянуть в окно</button>
-            <button class="object-button" id="boxButton">📦 Осмотреть коробку</button>
-        </div>
-
-        <p class="room-result" id="roomResult"></p>
-    </section>
+ <div class="bottom-panel">
+  <div class="panel">
+   <h3>Инвентарь</h3>
+   <p>Найденные предметы:</p>
+   <div class="inventory" id="inventory">
+    <span class="item">Пока пусто</span>
+   </div>
+  </div>
+  <div class="panel">
+   <h3>Дневник исследователя</h3>
+   <div id="message">Комната кажется пустой, но что-то здесь явно спрятано...</div>
+  </div>
+ </div>
+</section>
 </main>
 
-<div class="toast" id="toast"></div>
+<div class="modal hidden" id="modal">
+ <div class="modal-card">
+  <button class="close" id="close">×</button>
+  <div class="chapter" id="modalLabel">НАЙДЕННЫЙ ПРЕДМЕТ</div>
+  <h2 id="modalTitle"></h2>
+  <p id="modalText"></p>
+  <div id="modalExtra"></div>
+  <div class="modal-actions" id="modalActions"></div>
+ </div>
+</div>
 
-<script src="game.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+
+let clues = {
+ window:false,
+ portrait:false,
+ desk:false,
+ shelf:false
+};
+
+let inventory = [];
+let hintsUsed = 0;
+let solved = false;
+
+$("start").onclick = () => {
+ $("intro").classList.add("hidden");
+ $("game").classList.remove("hidden");
+ say("Дверь за тобой закрылась. Осмотрись. Здесь должно быть что-то важное...");
+};
+
+function say(text){
+ $("message").textContent = text;
+}
+
+function addItem(name){
+ if(!inventory.includes(name)){
+  inventory.push(name);
+  $("inventory").innerHTML = inventory
+   .map(item=>`<span class="item">${item}</span>`).join("");
+ }
+}
+
+function openModal(title,text,label="НАЙДЕННЫЙ ПРЕДМЕТ",extra=""){
+ $("modalTitle").textContent=title;
+ $("modalText").textContent=text;
+ $("modalLabel").textContent=label;
+ $("modalExtra").innerHTML=extra;
+ $("modalActions").innerHTML="";
+ $("modal").classList.remove("hidden");
+}
+
+function closeModal(){
+ $("modal").classList.add("hidden");
+}
+$("close").onclick=closeModal;
+$("modal").addEventListener("click",e=>{
+ if(e.target===$("modal")) closeModal();
+});
+
+function found(id,item,title,text){
+ if(clues[id]){
+  openModal(title,"Ты уже осматривал это место. Новых подсказок здесь нет.");
+  return;
+ }
+ clues[id]=true;
+ addItem(item);
+ $(id).classList.add("done");
+ openModal(title,text);
+ say("Новая улика добавлена в инвентарь: "+item);
+}
+
+// ОКНО — ПОДСКАЗКА О МЕСЯЦЕ
+$("window").onclick=()=>{
+ found(
+  "window",
+  "Ледяная записка ❄",
+  "Запотевшее окно",
+  "На стекле кто-то вывел: «Я прихожу после октября, но до декабря. Я — одиннадцатая остановка года». Рядом нарисована маленькая луна."
+ );
+};
+
+// ПОРТРЕТ — ПОДСКАЗКА О ЧИСЛЕ
+$("portrait").onclick=()=>{
+ found(
+  "portrait",
+  "Старая фотография ♡",
+  "Старинный портрет",
+  "За рамой спрятана записка: «В тот день число было составлено из двух одинаковых цифр. Каждая из них — на единицу больше, чем один». Странно... Почему здесь спрятана именно эта фраза?"
+ );
+};
+
+// СТОЛ — ЛИЧНОЕ ПОСЛАНИЕ
+$("desk").onclick=()=>{
+ found(
+  "desk",
+  "Запечатанное письмо ✉",
+  "Письмо на столе",
+  "«Некоторые даты забываются, но не должны. Это был не просто день календаря. Это был день, когда мы решили быть вместе. Если ты помнишь нашу историю, ты сможешь восстановить его»."
+ );
+};
+
+// КНИЖНАЯ ПОЛКА — ДОПОЛНИТЕЛЬНАЯ ЛОГИКА
+$("shelf").onclick=()=>{
+ found(
+  "shelf",
+  "Страница дневника 📖",
+  "Старая книга",
+  "На странице написано: «Не перепутай порядок: сначала день, потом месяц. Год пока не нужен. Две части даты должны стоять рядом, как две половины одной истории»."
+ );
+};
+
+// ДВЕРЬ — ВВОД КОДА
+$("door").onclick=()=>{
+ if(solved){
+  openModal("Дверь открыта","За дверью начинается коридор. Вдалеке виднеется странная библиотека...");
+  return;
+ }
+
+ const count=Object.values(clues).filter(Boolean).length;
+
+ if(count<4){
+  openModal(
+   "Запертая дверь",
+   `Замок не открывается. Ты нашёл ${count} из 4 подсказок. Осмотри комнату внимательнее.`
+  );
+  return;
+ }
+
+ openModal(
+  "Последняя проверка",
+  "Введи дату в формате ДДММ. Например, если дата — 5 марта, вводи 0503.",
+  "СЕКРЕТНЫЙ ЗАМОК",
+  '<input id="codeInput" type="text" inputmode="numeric" maxlength="4" placeholder="ДДММ">'
+ );
+
+ $("modalActions").innerHTML=`
+  <button id="check">Проверить код</button>
+  <button class="hint-button" id="hint">Подсказка (${3-hintsUsed})</button>
+ `;
+ $("check").onclick=checkCode;
+ $("hint").onclick=showHint;
+};
+
+function checkCode(){
+ const value=$("codeInput").value.trim();
+ if(value==="2211"){
+  solved=true;
+  $("modalLabel").textContent="ГЛАВА ПРОЙДЕНА";
+  $("modalTitle").textContent="Ты вспомнил! ☾";
+  $("modalText").textContent=
+   "22 ноября 2026 года. Именно этот день стал началом вашей истории. Замок открылся. Но особняк хранит ещё много секретов...";
+  $("modalExtra").innerHTML="<div style='font-size:35px;margin:15px'>☾ ♡ ✧</div>";
+  $("modalActions").innerHTML=
+   '<button id="continue">Продолжить приключение →</button>';
+  $("continue").onclick=()=>{
+   closeModal();
+   say("Дверь открыта. Впереди тебя ждёт Странная библиотека...");
+   $("door").classList.add("done");
+  };
+  return;
+ }
+
+ $("modalText").textContent=
+  "Не-а. Замок тихо щёлкнул, но не открылся. Проверь подсказки ещё раз.";
+ $("codeInput").value="";
+}
+
+function showHint(){
+ if(hintsUsed>=3){
+  $("modalText").textContent="Все подсказки уже использованы. Теперь придётся вспомнить самому.";
+  return;
+ }
+ const hints=[
+  "Вспомни, какой месяц идёт сразу после октября.",
+  "Число состоит из двух одинаковых цифр. Обрати внимание на записку за портретом.",
+  "Порядок ввода: сначала день, затем месяц. День — 22, месяц — 11."
+ ];
+ $("modalText").textContent=hints[hintsUsed];
+ hintsUsed++;
+ $("hint").textContent="Подсказка ("+(3-hintsUsed)+")";
+}
+
+</script>
 </body>
 </html>
