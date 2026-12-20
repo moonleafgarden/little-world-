@@ -281,18 +281,10 @@ h1 span {
     transition: transform .65s;
 }
 
-.modal.show .letter-paper {
-    transform: translateY(0) scale(1);
-}
-
-/* DOUBLE VINTAGE FRAME */
+/* REMOVE INNER FRAME */
 
 .letter-paper::before {
-    content: "";
-    position: absolute;
-    inset: 12px;
-    border: 1px solid #8d6b45aa;
-    pointer-events: none;
+    content: none;
 }
 
 .letter-paper::after {
@@ -304,6 +296,10 @@ h1 span {
     font-size: 28px;
     opacity: .8;
     pointer-events: none;
+}
+
+.modal.show .letter-paper {
+    transform: translateY(0) scale(1);
 }
 
 .close {
@@ -427,7 +423,7 @@ h1 span {
     }
 
     .letter-paper::before {
-        inset: 8px;
+        content: none;
     }
 
     .letter-text {
