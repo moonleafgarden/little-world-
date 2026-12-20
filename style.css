@@ -44,7 +44,7 @@ body {
 h1 {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(48px, 10vw, 75px);
-    line-height: 0.95;
+    line-height: .95;
     font-weight: 400;
     margin-bottom: 25px;
 }
@@ -73,95 +73,153 @@ h1 span {
     color: #c8b78e;
     font-size: 11px;
     letter-spacing: 1px;
-    margin-bottom: 25px;
+    margin-bottom: 30px;
 }
 
-/* ENVELOPE */
+/* REALISTIC ENVELOPE */
 
 .envelope {
     position: relative;
-    width: 270px;
-    height: 175px;
+    width: min(290px, 85vw);
+    height: 190px;
     border: none;
     padding: 0;
     background: transparent;
     cursor: pointer;
     perspective: 1000px;
     animation: envelopeFloat 3s ease-in-out infinite;
-    transition: transform 0.4s;
+    filter: drop-shadow(0 18px 16px #0005);
+    -webkit-tap-highlight-color: transparent;
 }
 
 .envelope:hover {
     background: transparent;
     color: inherit;
-    transform: translateY(-5px);
 }
 
 .envelope-back {
     position: absolute;
     inset: 0;
-    background: #d8c49a;
+    background:
+        repeating-linear-gradient(
+            95deg,
+            #ffffff08 0px,
+            transparent 2px,
+            #00000005 4px
+        ),
+        linear-gradient(145deg, #eee0bd, #c8b184 80%);
+    border: 1px solid #ead9b1;
     border-radius: 5px;
+    z-index: 1;
 }
+
+/* PAPER INSIDE */
 
 .letter-preview {
     position: absolute;
-    width: 90%;
-    height: 145px;
-    left: 5%;
-    bottom: 5px;
-    background: #f4ead8;
-    color: #263a2c;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 19px;
+    width: 88%;
+    height: 165px;
+    left: 6%;
+    bottom: 8px;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            #a68e6a08 2px,
+            transparent 4px
+        ),
+        #f5ecd9;
+    border: 1px solid #d5c5a5;
     z-index: 2;
-    transition: transform 0.9s ease;
+    transition: transform 1s ease;
+    box-shadow: 0 0 12px #55452b22;
 }
 
-.envelope-front {
+.preview-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    color: #6f634c;
+}
+
+.preview-heart {
+    font-size: 24px;
+    margin-top: 8px;
+    color: #9a6959;
+}
+
+/* FOLDED SIDES */
+
+.envelope-left {
     position: absolute;
     inset: 0;
-    background: #bda477;
-    clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
-    z-index: 4;
-    border-radius: 4px;
+    background: linear-gradient(100deg, #c1a879, #dfc99b);
+    clip-path: polygon(0 0, 53% 50%, 0 100%);
+    z-index: 3;
 }
+
+.envelope-right {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(260deg, #b99e70, #d6bf90);
+    clip-path: polygon(100% 0, 47% 50%, 100% 100%);
+    z-index: 3;
+}
+
+.envelope-bottom {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, #bba174, #ddc69a);
+    clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+    z-index: 4;
+}
+
+/* TOP FLAP */
 
 .envelope-flap {
     position: absolute;
     inset: 0;
-    background: #d9c28f;
-    clip-path: polygon(0 0, 100% 0, 50% 65%);
-    transform-origin: top;
-    transform: rotateX(0deg);
-    transition: transform 0.8s ease;
-    z-index: 5;
+    background: linear-gradient(155deg, #f0dfb6, #d6bf90);
+    clip-path: polygon(0 0, 100% 0, 50% 62%);
+    transform-origin: top center;
+    transition: transform .9s ease;
+    z-index: 6;
 }
+
+/* WAX SEAL */
 
 .wax-seal {
     position: absolute;
-    width: 43px;
-    height: 43px;
-    border-radius: 50%;
-    background: #79513b;
-    border: 2px solid #d9c28f;
-    color: #f4ead8;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 21px;
     left: 50%;
-    top: 48%;
+    top: 51%;
+    width: 48px;
+    height: 48px;
     transform: translate(-50%, -50%);
-    z-index: 6;
-    box-shadow: 0 3px 12px #0005;
-    transition: opacity 0.4s, transform 0.4s;
+    border-radius: 48% 52% 50% 48%;
+    background:
+        radial-gradient(circle at 35% 30%, #a87865, #754638 65%, #593329);
+    border: 2px solid #d4b77e;
+    box-shadow:
+        0 3px 5px #39251c77,
+        inset 0 1px 4px #ffffff55;
+    color: #f6e7d0;
+    font-size: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 7;
+    transition: opacity .4s, transform .4s;
 }
 
-/* ENVELOPE OPEN ANIMATION */
+.wax-seal span {
+    text-shadow: 0 1px 2px #4b2b24;
+}
+
+/* OPENING */
 
 .envelope.open {
     animation: none;
@@ -175,28 +233,28 @@ h1 span {
 
 .envelope.open .wax-seal {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0);
+    transform: translate(-50%, -50%) scale(.2);
 }
 
 .envelope.open .letter-preview {
-    transform: translateY(-115px);
+    transform: translateY(-145px);
 }
 
-/* LETTER MODAL */
+/* LETTER SCREEN */
 
 .letter-modal {
     position: fixed;
     inset: 0;
-    background: rgba(3, 14, 10, 0.88);
-    backdrop-filter: blur(9px);
+    background: #06140feF;
+    backdrop-filter: blur(10px);
     z-index: 20;
     display: flex;
-    justify-content: center;
     align-items: center;
-    padding: 20px;
+    justify-content: center;
+    padding: 18px;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.7s ease, visibility 0.7s;
+    transition: opacity .8s ease, visibility .8s;
 }
 
 .letter-modal.show {
@@ -204,87 +262,135 @@ h1 span {
     visibility: visible;
 }
 
+/* REAL PAPER */
+
 .letter-paper {
     position: relative;
     width: 100%;
     max-width: 550px;
-    max-height: 85vh;
+    max-height: 86vh;
     overflow-y: auto;
     background:
-        radial-gradient(ellipse at top, #fffaf0, transparent 75%),
-        #f0e5d0;
-    color: #354437;
-    padding: 40px 32px;
-    border: 1px solid #c8ae78;
-    box-shadow: 0 15px 60px #0008;
-    transform: translateY(40px) scale(0.95);
-    transition: transform 0.8s cubic-bezier(.2,.8,.2,1);
+        radial-gradient(ellipse at 15% 10%, #ffffff99, transparent 40%),
+        radial-gradient(ellipse at 90% 85%, #c8b58b33, transparent 40%),
+        repeating-linear-gradient(
+            0deg,
+            #ffffff05 0px,
+            transparent 2px,
+            #7b654005 4px
+        ),
+        #f1e6d2;
+    color: #4c4a3c;
+    border: 1px solid #cbb58b;
+    box-shadow:
+        0 20px 70px #0009,
+        inset 0 0 25px #b49b7133;
+    transform: translateY(50px) scale(.94);
+    transition: transform .85s cubic-bezier(.2,.8,.2,1);
+    scrollbar-width: thin;
+    scrollbar-color: #b49b71 #f1e6d2;
 }
 
 .letter-modal.show .letter-paper {
     transform: translateY(0) scale(1);
 }
 
+.paper-inner {
+    padding: 38px 30px 32px;
+    border: 1px solid #c8b58e;
+    margin: 12px;
+    position: relative;
+}
+
 .close-letter {
     position: sticky;
-    top: 0;
+    top: 8px;
     float: right;
     width: 32px;
     height: 32px;
     padding: 0;
     border: none;
     background: transparent;
-    color: #52644f;
+    color: #78684f;
     font-size: 27px;
     cursor: pointer;
-    z-index: 2;
+    z-index: 5;
 }
 
 .close-letter:hover {
     background: transparent;
-    color: #a17c4d;
+    color: #9b6551;
     transform: rotate(90deg);
-}
-
-.letter-content {
-    text-align: left;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 19px;
-    line-height: 1.75;
 }
 
 .letter-decoration {
     text-align: center;
     color: #a58b5d;
     font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.letter-date {
+    text-align: center;
+    color: #a28b65;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 8px;
+    letter-spacing: 3px;
     margin-bottom: 15px;
 }
 
-.letter-content h2 {
+.paper-inner h2 {
+    font-family: 'Cormorant Garamond', serif;
     text-align: center;
+    color: #59644d;
     font-size: 32px;
     font-weight: 500;
-    color: #52644f;
-    margin-bottom: 25px;
+    margin-bottom: 16px;
+}
+
+.paper-line {
+    width: 55px;
+    height: 1px;
+    background: #b69c6d;
+    margin: 0 auto 24px;
+}
+
+.letter-content {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.75;
+    text-align: left;
 }
 
 .letter-content p {
     margin-bottom: 17px;
+    text-indent: 18px;
 }
 
-.letter-content .letter-last {
+.letter-ending {
     text-align: center;
+    color: #7d694b;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
     font-style: italic;
-    color: #7c6948;
-    margin-top: 25px;
+    line-height: 1.6;
+    margin-top: 28px;
 }
 
 .letter-signature {
     text-align: right;
-    color: #8b7047;
-    font-size: 23px;
+    color: #876b4d;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
     font-style: italic;
-    margin-top: 30px;
+    margin-top: 25px;
+}
+
+.paper-bottom-decoration {
+    text-align: center;
+    color: #b69c6d;
+    margin-top: 25px;
+    font-size: 20px;
 }
 
 /* FOOTER */
@@ -297,25 +403,19 @@ h1 span {
     color: #9da996;
 }
 
+/* ANIMATIONS */
+
 @keyframes glow {
-    from {
-        text-shadow: 0 0 5px #d9c28f;
-    }
-    to {
-        text-shadow: 0 0 25px #d9c28f;
-    }
+    from { text-shadow: 0 0 5px #d9c28f; }
+    to { text-shadow: 0 0 25px #d9c28f; }
 }
 
 @keyframes envelopeFloat {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-8px);
-    }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
 }
 
-/* FALLING SNOW */
+/* SNOW */
 
 .snow {
     position: fixed;
@@ -332,32 +432,41 @@ h1 span {
 }
 
 @keyframes snowfall {
-    from {
-        background-position: 0 0;
-    }
-    to {
-        background-position: 0 360px;
-    }
+    from { background-position: 0 0; }
+    to { background-position: 0 360px; }
 }
 
 /* MOBILE */
 
 @media (max-width: 480px) {
+    .welcome {
+        padding-top: 40px;
+    }
+
+    .envelope {
+        width: min(270px, 85vw);
+        height: 175px;
+    }
+
+    .letter-modal {
+        padding: 10px;
+    }
+
     .letter-paper {
-        padding: 35px 22px;
-        max-height: 82vh;
+        max-height: 84vh;
+    }
+
+    .paper-inner {
+        margin: 8px;
+        padding: 32px 18px 25px;
+    }
+
+    .paper-inner h2 {
+        font-size: 28px;
     }
 
     .letter-content {
         font-size: 18px;
-    }
-
-    .letter-content h2 {
-        font-size: 28px;
-    }
-
-    .envelope {
-        width: 245px;
-        height: 160px;
+        line-height: 1.7;
     }
 }
