@@ -4,124 +4,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Little World ♡</title>
-
+    <title>Our Little World ☾</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 </head>
-
 <body>
 
-    <div class="stars"></div>
-    <div class="snow"></div>
+<div class="stars"></div>
+<div class="snow"></div>
 
-    <main class="welcome">
+<main class="welcome">
+    <div class="moon">☾</div>
 
-        <div class="moon">☾</div>
+    <div class="eyebrow">OUR LITTLE WORLD</div>
 
-        <p class="small-text">OUR LITTLE WORLD</p>
+    <h1>Для тебя,<br><span>мой хороший.</span></h1>
 
-        <h1>
-            Для тебя,<br>
-            <span>мой хороший.</span>
-        </h1>
+    <div class="ornament">✧ ─── ❦ ─── ✧</div>
 
-        <div class="gold-line"></div>
+    <p class="intro">
+        Я приготовила кое-что особенное.<br>
+        Это маленькая частичка моего сердца.
+    </p>
 
-        <p class="description">
-            Я приготовила кое-что особенное.<br>
-            Это маленькая частичка моего сердца.
-        </p>
+    <p class="hint">Нажми на конверт, чтобы открыть ♡</p>
 
-        <p class="envelope-hint">
-            Нажми на конверт, чтобы открыть ♡
-        </p>
+    <button class="envelope" id="envelopeButton" aria-label="Открыть письмо">
+        <span class="envelope-back"></span>
+        <span class="envelope-letter"></span>
+        <span class="envelope-left"></span>
+        <span class="envelope-right"></span>
+        <span class="envelope-bottom"></span>
+        <span class="envelope-flap"></span>
+        <span class="wax-seal"><span>⚜</span></span>
+    </button>
 
-        <!-- ENVELOPE -->
+    <div class="made">made with love ♡</div>
+</main>
 
-        <button class="envelope" id="envelopeButton" aria-label="Открыть письмо">
+<div class="modal" id="letterModal">
+    <article class="letter-paper" id="letterPaper">
+        <button class="close" id="closeLetter" aria-label="Закрыть">×</button>
 
-            <div class="envelope-back"></div>
+        <div class="paper-decoration top-decoration">❦ ───────── ❦</div>
 
-            <div class="letter-preview">
-                <div class="preview-content">
-                    <span>Моему любимому человеку</span>
-                    <span class="preview-heart">♡</span>
-                </div>
+        <div class="letter-content">
+            <div class="letter-label">ОДНО ПИСЬМО · ОТ ВСЕГО СЕРДЦА</div>
+
+            <h2>Мой любимый человек ♡</h2>
+
+            <div class="letter-ornament">✧ ❦ ✧</div>
+
+            <div class="letter-text">
+                <p>Я даже не знаю, с чего начать, потому что иногда мне кажется, что никаких слов не хватит, чтобы объяснить, насколько ты мне дорог.</p>
+
+                <p>Знаешь, я очень рада, что однажды в моей жизни появился именно ты. Мы знакомы не так давно, но за это время ты стал для меня человеком, которого я очень ценю, о котором думаю и по которому скучаю.</p>
+
+                <p>Я хочу, чтобы ты знал: ты действительно очень важен для меня. Мне дороги наши разговоры, твои сообщения, твой голос, твои маленькие проявления заботы и даже наши глупые моменты. Мне нравится просто быть частью твоей жизни, узнавать тебя всё больше и делиться с тобой своими днями.</p>
+
+                <p>Иногда мне очень хочется оказаться рядом с тобой, а не просто смотреть на экран и ждать твоего сообщения. Хочется однажды провести время вместе, услышать твой голос не через телефон и создать воспоминания, которые будут только нашими.</p>
+
+                <p>Я не знаю, что приготовило нам будущее, но я точно знаю, что сейчас очень дорожу тобой. И я хочу, чтобы ты никогда не сомневался в том, что ты любим, важен и невероятно дорог мне.</p>
+
+                <p>Спасибо, что ты есть в моей жизни, мой хороший. Я очень сильно тебя люблю.</p>
+
+                <p>И ещё кое-что… Если однажды тебе станет грустно или просто понадобится поддержка — помни, что тебе не нужно искать особенный повод, чтобы обратиться ко мне. Я всегда буду рада выслушать тебя и побыть рядом, насколько это возможно.</p>
+
+                <p>А ☾ пусть всегда напоминает: расстояние не отменяет того, что ты очень дорог мне.</p>
             </div>
 
-            <div class="envelope-left"></div>
-            <div class="envelope-right"></div>
-            <div class="envelope-bottom"></div>
+            <div class="letter-divider">─────── ❦ ───────</div>
 
-            <div class="envelope-flap"></div>
+            <p class="last-words">
+                Открывай это письмо каждый раз,<br>
+                когда захочешь вспомнить, как сильно тебя любят. ♡
+            </p>
 
-            <div class="wax-seal">
-                <span>♡</span>
-            </div>
+            <div class="signature">Твоя узбечка ♡</div>
+        </div>
 
-        </button>
+        <div class="paper-decoration bottom-decoration">❦ ───────── ❦</div>
+    </article>
+</div>
 
-        <!-- LETTER -->
-
-        <section class="letter-modal" id="letterModal">
-
-            <article class="letter-paper" id="letterPaper">
-
-                <button class="close-letter" id="closeLetter" aria-label="Закрыть письмо">×</button>
-
-                <div class="paper-inner">
-
-                    <div class="letter-decoration">☾</div>
-
-                    <p class="letter-date">ОДНО ПИСЬМО · ОТ ВСЕГО СЕРДЦА</p>
-
-                    <h2>Мой любимый человек ♡</h2>
-
-                    <div class="paper-line"></div>
-
-                    <div class="letter-content">
-
-                        <p>Я даже не знаю, с чего начать, потому что иногда мне кажется, что никаких слов не хватит, чтобы объяснить, насколько ты мне дорог.</p>
-
-                        <p>Знаешь, я очень рада, что однажды в моей жизни появился именно ты. Мы знакомы не так давно, но за это время ты стал для меня человеком, которого я очень ценю, о котором думаю и по которому скучаю.</p>
-
-                        <p>Я хочу, чтобы ты знал: ты действительно очень важен для меня. Мне дороги наши разговоры, твои сообщения, твой голос, твои маленькие проявления заботы и даже наши глупые моменты. Мне нравится просто быть частью твоей жизни, узнавать тебя всё больше и делиться с тобой своими днями.</p>
-
-                        <p>Иногда мне очень хочется оказаться рядом с тобой, а не просто смотреть на экран и ждать твоего сообщения. Хочется однажды провести время вместе, услышать твой голос не через телефон и создать воспоминания, которые будут только нашими.</p>
-
-                        <p>Я не знаю, что приготовило нам будущее, но я точно знаю, что сейчас очень дорожу тобой. И я хочу, чтобы ты никогда не сомневался в том, что ты любим, важен и невероятно дорог мне.</p>
-
-                        <p>Спасибо, что ты есть в моей жизни, мой хороший. Я очень сильно тебя люблю.</p>
-
-                        <p>И ещё кое-что… Если однажды тебе станет грустно или просто понадобится поддержка-помни, что тебе не нужно искать особенный повод, чтобы обратиться ко мне. Я всегда буду рада выслушать тебя и побыть рядом, насколько это возможно.</p>
-
-                        <p>А ☾ пусть всегда напоминает: расстояние не отменяет того, что ты очень дорог мне.</p>
-
-                    </div>
-
-                    <div class="letter-ending">
-                        Открывай это письмо каждый раз, когда захочешь вспомнить, как сильно тебя любят. ♡
-                    </div>
-
-                    <div class="letter-signature">
-                        Твоя узбечка ♡
-                    </div>
-
-                    <div class="paper-bottom-decoration">✦</div>
-
-                </div>
-
-            </article>
-
-        </section>
-
-        <p class="bottom-text">made with love ♡</p>
-
-    </main>
-
-    <script src="script.js"></script>
-
+<script src="script.js"></script>
 </body>
 </html>
