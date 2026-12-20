@@ -1,47 +1,42 @@
 
 const envelope = document.getElementById("envelopeButton");
-const letterModal = document.getElementById("letterModal");
-const closeLetter = document.getElementById("closeLetter");
+const modal = document.getElementById("letterModal");
+const closeButton = document.getElementById("closeLetter");
 
-let isOpening = false;
+let opening = false;
 
 envelope.addEventListener("click", () => {
-    if (isOpening || envelope.classList.contains("open")) return;
+    if (opening || envelope.classList.contains("open")) return;
 
-    isOpening = true;
-
+    opening = true;
     envelope.classList.add("open");
 
     setTimeout(() => {
-        letterModal.classList.add("show");
+        modal.classList.add("show");
         document.body.style.overflow = "hidden";
-        isOpening = false;
-    }, 1000);
+        opening = false;
+    }, 850);
 });
 
-function closeEnvelopeLetter() {
-    letterModal.classList.remove("show");
-
+function closeLetter() {
+    modal.classList.remove("show");
     document.body.style.overflow = "";
 
     setTimeout(() => {
         envelope.classList.remove("open");
-    }, 700);
+    }, 600);
 }
 
-closeLetter.addEventListener("click", closeEnvelopeLetter);
+closeButton.addEventListener("click", closeLetter);
 
-letterModal.addEventListener("click", (event) => {
-    if (event.target === letterModal) {
-        closeEnvelopeLetter();
+modal.addEventListener("click", (event) => {
+    if (event.target === modal) {
+        closeLetter();
     }
 });
 
 document.addEventListener("keydown", (event) => {
-    if (
-        event.key === "Escape" &&
-        letterModal.classList.contains("show")
-    ) {
-        closeEnvelopeLetter();
+    if (event.key === "Escape" && modal.classList.contains("show")) {
+        closeLetter();
     }
 });
