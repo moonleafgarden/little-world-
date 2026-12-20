@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Little World — Adventure</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="game.css">
+</head>
+<body>
+
+<div class="stars"></div>
+<div class="snow"></div>
+
+<header class="topbar">
+    <span>☾ OUR LITTLE WORLD</span>
+    <span class="chapter-label">A LITTLE ADVENTURE</span>
+</header>
+
+<main>
+    <section class="hero" id="hero">
+        <div class="moon">☾</div>
+        <p class="eyebrow">A WORLD BEYOND THE ORDINARY</p>
+
+        <h1>Our Little<br><span>World</span></h1>
+
+        <div class="ornament">✧ ───── ❦ ───── ✧</div>
+
+        <p class="description">
+            Иногда самые необычные приключения<br>
+            начинаются с одного маленького шага.
+        </p>
+
+        <p class="mystery">
+            «Ты уверен, что готов узнать,<br>
+            что скрывается за этой дверью?»
+        </p>
+
+        <button class="main-button" id="startButton">
+            Начать приключение <span>→</span>
+        </button>
+
+        <p class="small-note">AN ADVENTURE MADE JUST FOR YOU</p>
+    </section>
+
+    <section class="map-screen hidden" id="mapScreen">
+        <p class="eyebrow">CHOOSE YOUR DESTINATION</p>
+        <h2>Карта маленького мира</h2>
+        <p class="map-description">
+            Каждая дверь хранит свою историю.<br>
+            Но не все тайны готовы открыться сразу.
+        </p>
+
+        <div class="map">
+            <button class="location available" data-place="entrance">
+                <span class="location-icon">🏰</span>
+                <span class="location-name">Старый особняк</span>
+                <span class="location-status">ДОСТУПНО</span>
+            </button>
+
+            <button class="location locked" data-place="library">
+                <span class="location-icon">📚</span>
+                <span class="location-name">Странная библиотека</span>
+                <span class="location-status">🔒 ЗАКРЫТО</span>
+            </button>
+
+            <button class="location locked" data-place="garden">
+                <span class="location-icon">🌙</span>
+                <span class="location-name">Забытый сад</span>
+                <span class="location-status">🔒 ЗАКРЫТО</span>
+            </button>
+
+            <button class="location locked" data-place="chaos">
+                <span class="location-icon">🐧</span>
+                <span class="location-name">Комната хаоса</span>
+                <span class="location-status">🔒 ЗАКРЫТО</span>
+            </button>
+
+            <button class="location locked" data-place="final">
+                <span class="location-icon">🎁</span>
+                <span class="location-name">Последняя глава</span>
+                <span class="location-status">🔒 ЗАКРЫТО</span>
+            </button>
+        </div>
+
+        <div class="inventory">
+            <span>✧ ТВОЙ ИНВЕНТАРЬ</span>
+            <div id="inventoryItems">Пока пусто...</div>
+        </div>
+
+        <p class="map-footer">SOMEWHERE BETWEEN THE MOON AND THE STARS ☾</p>
+    </section>
+
+    <section class="room hidden" id="roomScreen">
+        <button class="back-button" id="backButton">← Назад к карте</button>
+
+        <p class="eyebrow">CHAPTER ONE</p>
+        <h2>Старый особняк</h2>
+
+        <div class="room-art">🏰</div>
+
+        <p class="room-text" id="roomText">
+            Перед тобой стоит старый особняк.
+            В окнах мерцает свет, хотя внутри,
+            кажется, никого нет.
+        </p>
+
+        <div class="room-actions">
+            <button class="object-button" id="doorButton">🚪 Осмотреть дверь</button>
+            <button class="object-button" id="windowButton">🪟 Заглянуть в окно</button>
+            <button class="object-button" id="boxButton">📦 Осмотреть коробку</button>
+        </div>
+
+        <p class="room-result" id="roomResult"></p>
+    </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="game.js"></script>
+</body>
+</html>
