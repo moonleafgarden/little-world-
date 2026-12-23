@@ -4,236 +4,239 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Strange Library ☾</title>
+<title>Странная библиотека ☾</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600&display=swap');
 
-:root {
-  --gold: #d7bd85;
-  --cream: #eee3ca;
-  --dark: #100e12;
-  --panel: rgba(15,13,17,.94);
+:root{
+ --gold:#d7bd85;
+ --cream:#eee3ca;
+ --panel:rgba(15,13,17,.94);
 }
 
-* { box-sizing: border-box; }
+*{box-sizing:border-box}
 
-body {
-  margin: 0;
-  background: #100e12;
-  color: var(--cream);
-  font-family: 'Manrope', sans-serif;
-  min-height: 100vh;
+body{
+ margin:0;
+ background:#100e12;
+ color:var(--cream);
+ font-family:'Manrope',sans-serif;
 }
 
-header {
-  text-align: center;
-  padding: 22px 12px 15px;
-  background: linear-gradient(#09080be8, transparent);
+button{font:inherit;cursor:pointer}
+
+header{
+ text-align:center;
+ padding:22px 12px 15px;
+ background:linear-gradient(#09080be8,transparent);
 }
 
-header h1 {
-  font: 600 36px 'Cormorant Garamond', serif;
-  color: var(--gold);
-  margin: 0;
-  letter-spacing: 3px;
+header h1{
+ font:600 36px 'Cormorant Garamond',serif;
+ color:var(--gold);
+ margin:0;
+ letter-spacing:3px;
 }
 
-header p {
-  font-size: 11px;
-  letter-spacing: 4px;
-  color: #b7a98f;
-  margin: 4px;
+header p{
+ font-size:11px;
+ letter-spacing:3px;
+ color:#b7a98f;
+ margin:7px 4px;
 }
 
-#scene {
-  position: relative;
-  width: min(100%, 1100px);
-  height: min(68vh, 650px);
-  min-height: 420px;
-  margin: 0 auto;
-  background:
-    linear-gradient(#08070a33,#08070a66),
-    url("1798042618528.jpg") center/cover no-repeat;
-  border: 1px solid #6d5940;
-  overflow: hidden;
-  box-shadow: 0 0 40px #000;
+#scene{
+ position:relative;
+ width:min(100%,1100px);
+ height:min(68vh,650px);
+ min-height:420px;
+ margin:0 auto;
+ background:
+ linear-gradient(#08070a33,#08070a66),
+ url("1798042618528.jpg") center/cover no-repeat;
+ border:1px solid #6d5940;
+ overflow:hidden;
+ box-shadow:0 0 40px #000;
 }
 
-#scene::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(transparent 65%, #09080bd9);
+#scene::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ background:linear-gradient(transparent 65%,#09080bd9);
 }
 
-.hotspot {
-  position: absolute;
-  z-index: 2;
-  border: 1px solid #e0c58a66;
-  background: #100d0b38;
-  color: #f3dfb2;
-  border-radius: 50%;
-  width: 48px;
-  height: 48px;
-  cursor: pointer;
-  font-size: 22px;
-  transition: .2s;
-  box-shadow: 0 0 15px #d5b66a55;
+.hotspot{
+ position:absolute;
+ z-index:2;
+ border:1px solid #e0c58a99;
+ background:#100d0b77;
+ color:#f3dfb2;
+ border-radius:50%;
+ width:48px;
+ height:48px;
+ cursor:pointer;
+ font-size:22px;
+ transition:.2s;
+ box-shadow:0 0 15px #d5b66a55;
 }
 
-.hotspot:hover {
-  background: #c3a36a55;
-  transform: scale(1.13);
+.hotspot:hover{
+ background:#c3a36a88;
+ transform:scale(1.13);
 }
 
-.hotspot:disabled {
-  opacity: .25;
-  cursor: not-allowed;
+.hotspot.done{
+ border-color:#a9c49b;
+ color:#c8e0b8;
+ background:#233326bb;
 }
 
-#clock { top: 18%; left: 18%; }
-#cipher { top: 48%; left: 43%; }
-#books { top: 35%; right: 15%; }
-#moon { bottom: 23%; right: 28%; }
-#door { bottom: 12%; left: 48%; }
+#clock{top:18%;left:18%}
+#cipher{top:48%;left:43%}
+#books{top:35%;right:15%}
+#moon{bottom:23%;right:28%}
+#door{bottom:12%;left:48%}
 
-#hint-label {
-  position: absolute;
-  z-index: 3;
-  bottom: 14px;
-  left: 12px;
-  right: 12px;
-  text-align: center;
-  color: #f0dfc0;
-  font: 16px 'Cormorant Garamond', serif;
-  text-shadow: 0 2px 6px black;
-  pointer-events: none;
+#hint-label{
+ position:absolute;
+ z-index:3;
+ bottom:14px;
+ left:12px;
+ right:12px;
+ text-align:center;
+ color:#f0dfc0;
+ font:16px 'Cormorant Garamond',serif;
+ text-shadow:0 2px 6px black;
+ pointer-events:none;
 }
 
-#panels {
-  width: min(100%, 1100px);
-  margin: 14px auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  padding: 0 12px;
+#message{
+ text-align:center;
+ color:var(--gold);
+ padding:16px 10px;
+ min-height:45px;
+ font:20px 'Cormorant Garamond',serif;
 }
 
-.panel {
-  background: var(--panel);
-  border: 1px solid #66543b;
-  padding: 14px;
-  min-height: 100px;
+#panels{
+ width:min(100%,1100px);
+ margin:14px auto;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ padding:0 12px;
 }
 
-.panel h2 {
-  color: var(--gold);
-  font: 600 22px 'Cormorant Garamond', serif;
-  margin: 0 0 8px;
+.panel{
+ background:var(--panel);
+ border:1px solid #66543b;
+ padding:14px;
+ min-height:100px;
 }
 
-.panel p {
-  font-size: 12px;
-  line-height: 1.7;
-  color: #c6b99f;
-  margin: 4px 0;
+.panel h2{
+ color:var(--gold);
+ font:600 22px 'Cormorant Garamond',serif;
+ margin:0 0 8px;
 }
 
-#inventory, #journal {
-  font-size: 12px;
-  line-height: 1.8;
-  color: #e7d8b8;
+.panel p{
+ font-size:12px;
+ line-height:1.7;
+ color:#c6b99f;
 }
 
-#message {
-  text-align: center;
-  color: var(--gold);
-  padding: 12px;
-  min-height: 35px;
-  font: 18px 'Cormorant Garamond', serif;
+#inventory,#journal{
+ font-size:12px;
+ line-height:1.9;
+ color:#e7d8b8;
 }
 
-#modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  background: #000c;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
+#modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:10;
+ background:#000c;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
 }
 
-#modal.open { display: flex; }
+#modal.open{display:flex}
 
-.modal-card {
-  width: min(100%, 480px);
-  background: #171319;
-  border: 1px solid var(--gold);
-  padding: 25px;
-  box-shadow: 0 0 45px #000;
+.modal-card{
+ width:min(100%,480px);
+ max-height:88vh;
+ overflow:auto;
+ background:#171319;
+ border:1px solid var(--gold);
+ padding:25px;
+ box-shadow:0 0 45px #000;
 }
 
-.modal-card h2 {
-  font: 600 30px 'Cormorant Garamond', serif;
-  color: var(--gold);
-  margin: 0 0 12px;
+.modal-card h2{
+ font:600 30px 'Cormorant Garamond',serif;
+ color:var(--gold);
+ margin:0 0 12px;
 }
 
-.modal-card p {
-  font-size: 13px;
-  line-height: 1.9;
-  color: #e0d4bd;
-  white-space: pre-line;
+.modal-card p{
+ font-size:13px;
+ line-height:1.9;
+ color:#e0d4bd;
+ white-space:pre-line;
 }
 
-.modal-card input {
-  width: 100%;
-  padding: 13px;
-  margin: 12px 0;
-  background: #0d0b10;
-  border: 1px solid #786342;
-  color: white;
-  font: 15px 'Manrope', sans-serif;
-  outline: none;
+.modal-card input{
+ width:100%;
+ padding:13px;
+ margin:12px 0;
+ background:#0d0b10;
+ border:1px solid #786342;
+ color:white;
+ font:15px 'Manrope',sans-serif;
+ outline:none;
 }
 
-.modal-card button {
-  padding: 11px 17px;
-  background: #b89a65;
-  color: #151116;
-  border: none;
-  cursor: pointer;
-  font-weight: 600;
-  margin: 5px 5px 0 0;
+.modal-card button{
+ padding:11px 17px;
+ background:#b89a65;
+ color:#151116;
+ border:none;
+ cursor:pointer;
+ font-weight:600;
+ margin:5px 5px 0 0;
 }
 
-.modal-card button.secondary {
-  background: transparent;
-  color: var(--gold);
-  border: 1px solid #8a714c;
+.modal-card button.secondary{
+ background:transparent;
+ color:var(--gold);
+ border:1px solid #8a714c;
 }
 
-#result {
-  min-height: 20px;
-  color: var(--gold);
-  font-size: 12px;
+#result{
+ min-height:25px;
+ color:var(--gold);
+ font-size:12px;
+ line-height:1.7;
 }
 
-footer {
-  text-align: center;
-  padding: 20px;
-  color: #8c806c;
-  font: 15px 'Cormorant Garamond', serif;
+footer{
+ text-align:center;
+ padding:20px;
+ color:#8c806c;
+ font:16px 'Cormorant Garamond',serif;
 }
 
-@media(max-width:600px) {
-  header h1 { font-size: 29px; }
-  #scene { min-height: 430px; height: 62vh; }
-  #panels { grid-template-columns: 1fr; }
-  .hotspot { width: 43px; height: 43px; }
+@media(max-width:600px){
+ header h1{font-size:29px}
+ #scene{min-height:430px;height:62vh}
+ #panels{grid-template-columns:1fr}
+ .hotspot{width:43px;height:43px}
 }
 </style>
 </head>
@@ -241,56 +244,74 @@ footer {
 <body>
 
 <header>
-  <h1>THE STRANGE LIBRARY</h1>
-  <p>CHAPTER II · THE LOST WORLD</p>
+ <h1>СТРАННАЯ БИБЛИОТЕКА</h1>
+ <p>ГЛАВА II · ПОТЕРЯННЫЙ МИР</p>
 </header>
 
 <main>
-  <div id="scene">
-    <button class="hotspot" id="clock" aria-label="Часы" onclick="openPuzzle('clock')">◷</button>
-    <button class="hotspot" id="cipher" aria-label="Записка" onclick="openPuzzle('cipher')">✉</button>
-    <button class="hotspot" id="books" aria-label="Книги" onclick="openPuzzle('books')">▤</button>
-    <button class="hotspot" id="moon" aria-label="Глобус" onclick="openPuzzle('moon')">☾</button>
-    <button class="hotspot" id="door" aria-label="Дверь" onclick="openPuzzle('door')">♧</button>
 
-    <div id="hint-label">
-      Иногда ответы скрываются не в том, что ты видишь, а в том, что связывает увиденное.
-    </div>
-  </div>
+<div id="scene">
 
-  <div id="message">В библиотеке кто-то оставил тебе послание...</div>
+ <button class="hotspot" id="clock" aria-label="Часы">◷</button>
+ <button class="hotspot" id="cipher" aria-label="Письмо">✉</button>
+ <button class="hotspot" id="books" aria-label="Книги">▤</button>
+ <button class="hotspot" id="moon" aria-label="Луна">☾</button>
+ <button class="hotspot" id="door" aria-label="Дверь">♧</button>
 
-  <div id="panels">
-    <section class="panel">
-      <h2>Inventory</h2>
-      <div id="inventory">Пока пусто.</div>
-    </section>
+ <div id="hint-label">
+  Иногда ответы скрываются не в том, что ты видишь, а в том, что связывает увиденное.
+ </div>
 
-    <section class="panel">
-      <h2>Journal</h2>
-      <div id="journal">Глава II началась. Осмотри комнату.</div>
-    </section>
-  </div>
+</div>
+
+<div id="message">
+ В библиотеке кто-то оставил тебе послание...
+</div>
+
+<div id="panels">
+
+ <section class="panel">
+  <h2>Инвентарь</h2>
+  <div id="inventory">Пока пусто.</div>
+ </section>
+
+ <section class="panel">
+  <h2>Дневник</h2>
+  <div id="journal">Глава II началась. Осмотри библиотеку.</div>
+ </section>
+
+</div>
 </main>
 
-<footer>Somewhere between here and far away ☾</footer>
+<footer>
+ Где-то между здесь и далёкими расстояниями ☾
+</footer>
 
 <div id="modal">
-  <div class="modal-card">
-    <h2 id="modal-title"></h2>
-    <p id="modal-text"></p>
-    <input id="answer" placeholder="Твой ответ..." autocomplete="off">
-    <div id="result"></div>
-    <button onclick="checkAnswer()">Проверить</button>
-    <button class="secondary" onclick="closeModal()">Закрыть</button>
-  </div>
+
+ <div class="modal-card">
+  <h2 id="modal-title"></h2>
+  <p id="modal-text"></p>
+
+  <input id="answer" placeholder="Твой ответ..." autocomplete="off">
+
+  <div id="result"></div>
+
+  <button id="checkButton">Проверить</button>
+  <button class="secondary" id="closeButton">Закрыть</button>
+ </div>
+
 </div>
 
 <script>
+const $ = id => document.getElementById(id);
+
 const puzzles = {
-  clock: {
-    title: "THE SILENT CLOCK",
-    text: `На циферблате нет цифр.
+
+ clock:{
+  title:"МОЛЧАЛИВЫЕ ЧАСЫ",
+
+  text:`На циферблате нет цифр.
 
 В старой записке написано:
 
@@ -302,18 +323,23 @@ const puzzles = {
 Запомни время. Здесь даже молчание имеет значение».
 
 Какое время показывают часы?
+
 Введи четыре цифры без двоеточия.`,
-    answer: "1140",
-    reward: "Фрагмент I: XI",
-    journal: "Часы показали 11:40. Первый фрагмент найден.",
-    success: "Часы тихо щёлкнули. Внутри обнаружился металлический фрагмент."
-  },
 
-  cipher: {
-    title: "THE FORGOTTEN LANGUAGE",
-    text: `На столе лежит записка:
+  answer:"1140",
+  reward:"Первое слово: Я",
 
-J BN IFSF
+  journal:"Ты разгадал время на старых часах. За циферблатом обнаружилось первое слово.",
+
+  success:"Часы тихо щёлкнули. За циферблатом оказалось первое слово послания."
+ },
+
+ cipher:{
+  title:"ЗАБЫТЫЙ ЯЗЫК",
+
+  text:`На столе лежит записка:
+
+А ИЁЁТЭ
 
 Рядом почерк библиотекаря:
 
@@ -324,42 +350,49 @@ J BN IFSF
 Пробелы уже расставлены правильно».
 
 Какое сообщение скрыто в записке?`,
-    answer: "i am here",
-    reward: "Фрагмент II: HERE",
-    journal: "Шифр расшифрован. Второй фрагмент найден.",
-    success: "Ты расшифровал записку. Но кто оставил её здесь?"
-  },
 
-  books: {
-    title: "THE FALSE BOOKS",
-    text: `На столе лежат четыре названия:
+  answer:"я здесь",
+  reward:"Второе слово: ЗДЕСЬ",
 
-ПЕПЕЛ
-ЭХО
-ТИШИНА
-ЛУНА
+  journal:"Ты расшифровал старую записку. Второе слово найдено.",
+
+  success:"Буквы встали на свои места. Теперь послание стало немного понятнее."
+ },
+
+ books:{
+  title:"КНИГИ С ЛОЖНЫМИ СЛЕДАМИ",
+
+  text:`На столе лежат четыре названия:
+
+ДАЖЕ
+ДАЛЕКО
+ЕСЛИ
+МЫ
 
 В журнале библиотекаря записаны правила:
 
-1. «Пепел» стоит раньше «Эха».
-2. «Тишина» находится сразу после «Эха».
-3. «Луна» стоит последней.
+1. «Даже» стоит раньше «Если».
+2. «Мы» находится сразу перед «Далеко».
+3. «Если» стоит раньше «Мы».
 
 В каком порядке должны стоять книги?
 
-Напиши четыре названия через дефис.`,
-    answer: "пепел-эхо-тишина-луна",
-    reward: "Фрагмент III: LAST",
-    journal: "Порядок книг восстановлен. Третий фрагмент найден.",
-    success: "Одна из книг оказалась полой. Внутри лежал ещё один фрагмент."
-  },
+Напиши четыре слова через дефис.`,
 
-  moon: {
-    title: "THE MOON'S SECRET",
-    text: `На глобусе отмечены две точки.
-Между ними — огромное расстояние.
+  answer:"даже-если-мы-далеко",
+  reward:"Третья часть: ДАЖЕ ЕСЛИ МЫ ДАЛЕКО",
 
-Под глобусом лежит записка:
+  journal:"Ты восстановил правильный порядок книг. Третья часть послания найдена.",
+
+  success:"Одна из книг оказалась полой. Внутри лежала часть старого послания."
+ },
+
+ moon:{
+  title:"ТАЙНА ЛУНЫ",
+
+  text:`На стене изображены две далёкие друг от друга точки.
+
+Под ними лежит записка:
 
 «Место может измениться.
 Расстояние может вырасти.
@@ -369,134 +402,200 @@ J BN IFSF
 
 Это не место.
 Не время.
-И не расстояние».
+И не расстояние.
+
+Вспомни значение символа ☾».
 
 Как называется то, что остаётся?
 
 Ответь одним словом.`,
-    answer: "присутствие",
-    reward: "Фрагмент IV: PRESENCE",
-    journal: "Ты понял смысл послания. Четвёртый фрагмент найден.",
-    success: "Лунный символ на глобусе засветился. Ты нашёл главное."
-  },
 
-  door: {
-    title: "THE FINAL COMBINATION",
-    text: `На двери вырезаны слова:
+  answer:"присутствие",
+  reward:"Смысл символа: ПРИСУТСТВИЕ",
 
-XI — HERE — LAST — PRESENCE
+  journal:"Ты разгадал тайну луны. Теперь ты понимаешь, что скрывает этот символ.",
+
+  success:"Лунный символ засветился. Ты нашёл смысл, который скрывался за ним."
+ },
+
+ door:{
+  title:"ПОСЛЕДНИЙ ЗАМОК",
+
+  text:`На двери вырезаны слова:
+
+Я — ЗДЕСЬ — ДАЖЕ ЕСЛИ — МЫ ДАЛЕКО
 
 Под ними надпись:
 
-«Не ищи новое слово.
+«Не ищи новое послание.
 Не меняй порядок.
-Собери то, что уже нашёл».
+Собери слова, которые ты уже нашёл.
 
-Введи четыре фрагмента подряд,
-разделяя их дефисами.
+А затем вспомни, что означает луна».
 
-Первый фрагмент — римское число.
-Остальные — слова.`,
-    answer: "xi-here-last-presence",
-    reward: "THE DOOR IS OPEN",
-    journal: "Финальная комбинация принята. Дверь открыта.",
-    success: "Замок открылся. За дверью начинается следующая глава."
-  }
+Введи фразу целиком, разделяя слова пробелами.`,
+
+  answer:"я здесь даже если мы далеко",
+
+  journal:"Финальная загадка решена. Дверь открыта.",
+
+  success:"Замок открылся. Ты понял послание библиотеки."
+ }
+
 };
 
+let solved = JSON.parse(
+ localStorage.getItem("librarySolvedRu") || "[]"
+);
+
+let items = JSON.parse(
+ localStorage.getItem("libraryItemsRu") || "[]"
+);
+
 let currentPuzzle = null;
-let solved = JSON.parse(localStorage.getItem("librarySolved") || "[]");
-let items = JSON.parse(localStorage.getItem("libraryItems") || "[]");
 
-function updateUI() {
-  document.getElementById("inventory").innerHTML =
-    items.length ? items.map(x => "✦ " + x).join("<br>") : "Пока пусто.";
+const independentPuzzles = ["clock","cipher","books","moon"];
 
-  document.getElementById("journal").innerHTML =
-    solved.length
-      ? solved.map(x => "✓ " + puzzles[x].journal).join("<br>")
-      : "Глава II началась. Осмотри комнату.";
+function updateUI(){
 
-  ["clock","cipher","books","moon","door"].forEach(id => {
-    const button = document.getElementById(id);
-    button.disabled = solved.includes(id);
-    button.style.opacity = solved.includes(id) ? ".3" : "1";
-  });
+ $("inventory").innerHTML =
+  items.length
+  ? items.map(item=>"✦ "+item).join("<br>")
+  : "Пока пусто.";
 
-  if (solved.includes("door")) {
-    document.getElementById("message").textContent =
-      "Глава II завершена. Продолжение следует... ☾";
-  } else {
-    document.getElementById("message").textContent =
-      `Найдено фрагментов: ${solved.length} / 5`;
-  }
+ $("journal").innerHTML =
+  solved.length
+  ? solved.map(id=>"✓ "+puzzles[id].journal).join("<br>")
+  : "Глава II началась. Осмотри библиотеку.";
+
+ independentPuzzles.forEach(id=>{
+  $(id).classList.toggle("done",solved.includes(id));
+ });
+
+ $("door").classList.toggle("done",solved.includes("door"));
+
+ if(solved.includes("door")){
+  $("message").textContent=
+   "Глава II завершена. За дверью скрывается новая тайна... ☾";
+ }else{
+  const count=independentPuzzles.filter(id=>solved.includes(id)).length;
+
+  $("message").textContent=
+   `Найдено загадок: ${count} из 4. Дверь ждёт своего часа.`;
+ }
+
 }
 
-function openPuzzle(id) {
-  if (solved.includes(id)) {
-    document.getElementById("message").textContent =
-      "Эта загадка уже решена.";
-    return;
-  }
+function openPuzzle(id){
 
-  const order = ["clock","cipher","books","moon","door"];
-  const index = order.indexOf(id);
+ if(solved.includes(id)){
+  $("message").textContent="Эта загадка уже решена.";
+  return;
+ }
 
-  if (index > 0 && !solved.includes(order[index - 1])) {
-    document.getElementById("message").textContent =
-      "Кажется, сначала нужно разобраться с предыдущими уликами.";
-    return;
-  }
+ if(id==="door" && !independentPuzzles.every(x=>solved.includes(x))){
+  $("message").textContent=
+   "Дверь заперта. Сначала разгадай все четыре загадки.";
+  return;
+ }
 
-  currentPuzzle = id;
-  const puzzle = puzzles[id];
+ currentPuzzle=id;
 
-  document.getElementById("modal-title").textContent = puzzle.title;
-  document.getElementById("modal-text").textContent = puzzle.text;
-  document.getElementById("answer").value = "";
-  document.getElementById("result").textContent = "";
-  document.getElementById("modal").classList.add("open");
+ const puzzle=puzzles[id];
+
+ $("modal-title").textContent=puzzle.title;
+ $("modal-text").textContent=puzzle.text;
+ $("answer").value="";
+ $("result").textContent="";
+
+ $("modal").classList.add("open");
 }
 
-function closeModal() {
-  document.getElementById("modal").classList.remove("open");
-  currentPuzzle = null;
+function closeModal(){
+ $("modal").classList.remove("open");
+ currentPuzzle=null;
 }
 
-function checkAnswer() {
-  if (!currentPuzzle) return;
+function checkAnswer(){
 
-  const input = document.getElementById("answer").value
-    .trim()
-    .toLowerCase()
-    .replace(/\s+/g, " ");
+ if(!currentPuzzle)return;
 
-  const puzzle = puzzles[currentPuzzle];
-  const normalized = puzzle.answer.toLowerCase();
+ const input=$("answer").value
+  .trim()
+  .toLowerCase()
+  .replace(/\s+/g," ");
 
-  if (input === normalized) {
-    solved.push(currentPuzzle);
+ const puzzle=puzzles[currentPuzzle];
+
+ if(input===puzzle.answer){
+
+  if(!solved.includes(currentPuzzle)){
+   solved.push(currentPuzzle);
+
+   if(puzzle.reward){
     items.push(puzzle.reward);
+   }
 
-    localStorage.setItem("librarySolved", JSON.stringify(solved));
-    localStorage.setItem("libraryItems", JSON.stringify(items));
+   localStorage.setItem(
+    "librarySolvedRu",
+    JSON.stringify(solved)
+   );
 
-    document.getElementById("result").textContent = puzzle.success;
-    document.getElementById("message").textContent = puzzle.success;
-
-    updateUI();
-
-    setTimeout(() => {
-      closeModal();
-    }, 1700);
-  } else {
-    document.getElementById("result").textContent =
-      "Не сходится. Проверь найденные улики ещё раз.";
+   localStorage.setItem(
+    "libraryItemsRu",
+    JSON.stringify(items)
+   );
   }
+
+  $("result").textContent=puzzle.success;
+
+  updateUI();
+
+  if(currentPuzzle==="door"){
+   $("modal-title").textContent="ДВЕРЬ ОТКРЫТА ☾";
+
+   $("modal-text").textContent=
+    "Ты собрал все части послания.\n\n«Я здесь, даже если мы далеко».\n\nЗа дверью начинается следующая глава вашей истории.";
+
+   $("answer").classList.add("hidden");
+   $("checkButton").classList.add("hidden");
+  }else{
+   setTimeout(closeModal,1800);
+  }
+
+ }else{
+
+  $("result").textContent=
+   "Ответ пока не подходит. Внимательно перечитай подсказки.";
+
+ }
+
 }
 
-document.getElementById("answer").addEventListener("keydown", e => {
-  if (e.key === "Enter") checkAnswer();
+$("clock").onclick=()=>openPuzzle("clock");
+$("cipher").onclick=()=>openPuzzle("cipher");
+$("books").onclick=()=>openPuzzle("books");
+$("moon").onclick=()=>openPuzzle("moon");
+$("door").onclick=()=>openPuzzle("door");
+
+$("checkButton").onclick=checkAnswer;
+$("closeButton").onclick=()=>{
+ closeModal();
+
+ $("answer").classList.remove("hidden");
+ $("checkButton").classList.remove("hidden");
+};
+
+$("answer").addEventListener("keydown",event=>{
+ if(event.key==="Enter")checkAnswer();
+});
+
+$("modal").addEventListener("click",event=>{
+ if(event.target===$("modal")){
+  closeModal();
+  $("answer").classList.remove("hidden");
+  $("checkButton").classList.remove("hidden");
+ }
 });
 
 updateUI();
