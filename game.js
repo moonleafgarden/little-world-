@@ -112,7 +112,7 @@ document.getElementById("doorButton").addEventListener("click", () => {
     if (solved) {
         roomResult.innerHTML = `
             <h3>Открытая дверь</h3>
-            <p>Замок уже открыт. За дверью виднеется длинный коридор...</p>
+            <p>За дверью виднеется длинный коридор...</p>
         `;
         return;
     }
@@ -157,6 +157,7 @@ document.getElementById("doorButton").addEventListener("click", () => {
     document.getElementById("hintButton").addEventListener("click", showHint);
 });
 
+// ПРОВЕРКА КОДА
 function checkCode() {
     const input = document.getElementById("secretCode");
     const feedback = document.getElementById("puzzleFeedback");
@@ -177,12 +178,16 @@ function checkCode() {
         }
 
         showToast("Новая локация открыта!");
+
+        setTimeout(showChapterTransition, 2200);
+
     } else {
         feedback.textContent = "Неверный код. Подумай ещё раз.";
         input.value = "";
     }
 }
 
+// ПОДСКАЗКИ
 function showHint() {
     const feedback = document.getElementById("puzzleFeedback");
 
@@ -198,4 +203,40 @@ function showHint() {
     } else {
         feedback.textContent = "Больше подсказок нет. Теперь ты сам за себя 😈";
     }
+}
+
+// ПЕРЕХОД ВО ВТОРУЮ ГЛАВУ
+function showChapterTransition() {
+    const transition = document.createElement("div");
+
+    transition.className = "chapter-transition";
+
+    transition.innerHTML = `
+        <div class="transition-moon">☾</div>
+
+        <p class="eyebrow">CHAPTER I — COMPLETED</p>
+
+        <h2>One mystery ends...</h2>
+
+        <p>
+            За открытой дверью оказался старый коридор.
+            На полу лежала книга с изображением луны.
+            На её обложке было написано:
+        </p>
+
+        <p style="margin-top:20px; font-style:italic; color:#d9bd89;">
+            «Если хочешь узнать, почему луна никогда не исчезает,
+            найди библиотеку».
+        </p>
+
+        <button id="enterLibrary">
+            ENTER THE LIBRARY →
+        </button>
+    `;
+
+    document.body.appendChild(transition);
+
+    document.getElementById("enterLibrary").addEventListener("click", () => {
+        window.location.href = "library.html";
+    });
 }
