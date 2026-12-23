@@ -370,3 +370,62 @@ h2 {
         font-size: 17px;
     }
 }
+
+
+/* CHAPTER TRANSITION */
+
+.chapter-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at center, #263b2d, #080d0a 75%);
+    opacity: 0;
+    animation: transitionAppear 2s ease forwards;
+}
+
+.chapter-transition .transition-moon {
+    font-size: 55px;
+    color: #dfc28b;
+    text-shadow: 0 0 30px #dfc28b;
+}
+
+.chapter-transition h2 {
+    color: #d9bd89;
+    font-size: clamp(35px, 8vw, 65px);
+    margin: 25px 0;
+}
+
+.chapter-transition p {
+    max-width: 430px;
+    color: #e5d8bd;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+.chapter-transition button {
+    margin-top: 35px;
+    padding: 16px 27px;
+    background: #b49663;
+    color: #172117;
+    border: 1px solid #e1c99a;
+    font-family: Montserrat, sans-serif;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.chapter-transition button:hover {
+    background: #e2c99b;
+    transform: translateY(-4px);
+}
+
+@keyframes transitionAppear {
+    to { opacity: 1; }
+}
