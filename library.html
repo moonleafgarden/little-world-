@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Strange Library ☾</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600&display=swap');
+
+:root {
+  --gold: #d7bd85;
+  --cream: #eee3ca;
+  --dark: #100e12;
+  --panel: rgba(15,13,17,.94);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #100e12;
+  color: var(--cream);
+  font-family: 'Manrope', sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  padding: 22px 12px 15px;
+  background: linear-gradient(#09080be8, transparent);
+}
+
+header h1 {
+  font: 600 36px 'Cormorant Garamond', serif;
+  color: var(--gold);
+  margin: 0;
+  letter-spacing: 3px;
+}
+
+header p {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #b7a98f;
+  margin: 4px;
+}
+
+#scene {
+  position: relative;
+  width: min(100%, 1100px);
+  height: min(68vh, 650px);
+  min-height: 420px;
+  margin: 0 auto;
+  background:
+    linear-gradient(#08070a33,#08070a66),
+    url("1798042618528.jpg") center/cover no-repeat;
+  border: 1px solid #6d5940;
+  overflow: hidden;
+  box-shadow: 0 0 40px #000;
+}
+
+#scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(transparent 65%, #09080bd9);
+}
+
+.hotspot {
+  position: absolute;
+  z-index: 2;
+  border: 1px solid #e0c58a66;
+  background: #100d0b38;
+  color: #f3dfb2;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  font-size: 22px;
+  transition: .2s;
+  box-shadow: 0 0 15px #d5b66a55;
+}
+
+.hotspot:hover {
+  background: #c3a36a55;
+  transform: scale(1.13);
+}
+
+.hotspot:disabled {
+  opacity: .25;
+  cursor: not-allowed;
+}
+
+#clock { top: 18%; left: 18%; }
+#cipher { top: 48%; left: 43%; }
+#books { top: 35%; right: 15%; }
+#moon { bottom: 23%; right: 28%; }
+#door { bottom: 12%; left: 48%; }
+
+#hint-label {
+  position: absolute;
+  z-index: 3;
+  bottom: 14px;
+  left: 12px;
+  right: 12px;
+  text-align: center;
+  color: #f0dfc0;
+  font: 16px 'Cormorant Garamond', serif;
+  text-shadow: 0 2px 6px black;
+  pointer-events: none;
+}
+
+#panels {
+  width: min(100%, 1100px);
+  margin: 14px auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 0 12px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid #66543b;
+  padding: 14px;
+  min-height: 100px;
+}
+
+.panel h2 {
+  color: var(--gold);
+  font: 600 22px 'Cormorant Garamond', serif;
+  margin: 0 0 8px;
+}
+
+.panel p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #c6b99f;
+  margin: 4px 0;
+}
+
+#inventory, #journal {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #e7d8b8;
+}
+
+#message {
+  text-align: center;
+  color: var(--gold);
+  padding: 12px;
+  min-height: 35px;
+  font: 18px 'Cormorant Garamond', serif;
+}
+
+#modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #000c;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+#modal.open { display: flex; }
+
+.modal-card {
+  width: min(100%, 480px);
+  background: #171319;
+  border: 1px solid var(--gold);
+  padding: 25px;
+  box-shadow: 0 0 45px #000;
+}
+
+.modal-card h2 {
+  font: 600 30px 'Cormorant Garamond', serif;
+  color: var(--gold);
+  margin: 0 0 12px;
+}
+
+.modal-card p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #e0d4bd;
+  white-space: pre-line;
+}
+
+.modal-card input {
+  width: 100%;
+  padding: 13px;
+  margin: 12px 0;
+  background: #0d0b10;
+  border: 1px solid #786342;
+  color: white;
+  font: 15px 'Manrope', sans-serif;
+  outline: none;
+}
+
+.modal-card button {
+  padding: 11px 17px;
+  background: #b89a65;
+  color: #151116;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  margin: 5px 5px 0 0;
+}
+
+.modal-card button.secondary {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid #8a714c;
+}
+
+#result {
+  min-height: 20px;
+  color: var(--gold);
+  font-size: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #8c806c;
+  font: 15px 'Cormorant Garamond', serif;
+}
+
+@media(max-width:600px) {
+  header h1 { font-size: 29px; }
+  #scene { min-height: 430px; height: 62vh; }
+  #panels { grid-template-columns: 1fr; }
+  .hotspot { width: 43px; height: 43px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>THE STRANGE LIBRARY</h1>
+  <p>CHAPTER II · THE LOST WORLD</p>
+</header>
+
+<main>
+  <div id="scene">
+    <button class="hotspot" id="clock" aria-label="Часы" onclick="openPuzzle('clock')">◷</button>
+    <button class="hotspot" id="cipher" aria-label="Записка" onclick="openPuzzle('cipher')">✉</button>
+    <button class="hotspot" id="books" aria-label="Книги" onclick="openPuzzle('books')">▤</button>
+    <button class="hotspot" id="moon" aria-label="Глобус" onclick="openPuzzle('moon')">☾</button>
+    <button class="hotspot" id="door" aria-label="Дверь" onclick="openPuzzle('door')">♧</button>
+
+    <div id="hint-label">
+      Иногда ответы скрываются не в том, что ты видишь, а в том, что связывает увиденное.
+    </div>
+  </div>
+
+  <div id="message">В библиотеке кто-то оставил тебе послание...</div>
+
+  <div id="panels">
+    <section class="panel">
+      <h2>Inventory</h2>
+      <div id="inventory">Пока пусто.</div>
+    </section>
+
+    <section class="panel">
+      <h2>Journal</h2>
+      <div id="journal">Глава II началась. Осмотри комнату.</div>
+    </section>
+  </div>
+</main>
+
+<footer>Somewhere between here and far away ☾</footer>
+
+<div id="modal">
+  <div class="modal-card">
+    <h2 id="modal-title"></h2>
+    <p id="modal-text"></p>
+    <input id="answer" placeholder="Твой ответ..." autocomplete="off">
+    <div id="result"></div>
+    <button onclick="checkAnswer()">Проверить</button>
+    <button class="secondary" onclick="closeModal()">Закрыть</button>
+  </div>
+</div>
+
+<script>
+const puzzles = {
+  clock: {
+    title: "THE SILENT CLOCK",
+    text: `На циферблате нет цифр.
+
+В старой записке написано:
+
+«Часовая стрелка уже покинула десять,
+но ещё не дошла до двенадцати.
+
+Минутная смотрит на восьмёрку.
+
+Запомни время. Здесь даже молчание имеет значение».
+
+Какое время показывают часы?
+Введи четыре цифры без двоеточия.`,
+    answer: "1140",
+    reward: "Фрагмент I: XI",
+    journal: "Часы показали 11:40. Первый фрагмент найден.",
+    success: "Часы тихо щёлкнули. Внутри обнаружился металлический фрагмент."
+  },
+
+  cipher: {
+    title: "THE FORGOTTEN LANGUAGE",
+    text: `На столе лежит записка:
+
+J BN IFSF
+
+Рядом почерк библиотекаря:
+
+«Каждая буква здесь стоит на одну позицию ПОЗЖЕ своей настоящей буквы.
+
+Верни каждую букву на её прежнее место.
+
+Пробелы уже расставлены правильно».
+
+Какое сообщение скрыто в записке?`,
+    answer: "i am here",
+    reward: "Фрагмент II: HERE",
+    journal: "Шифр расшифрован. Второй фрагмент найден.",
+    success: "Ты расшифровал записку. Но кто оставил её здесь?"
+  },
+
+  books: {
+    title: "THE FALSE BOOKS",
+    text: `На столе лежат четыре названия:
+
+ПЕПЕЛ
+ЭХО
+ТИШИНА
+ЛУНА
+
+В журнале библиотекаря записаны правила:
+
+1. «Пепел» стоит раньше «Эха».
+2. «Тишина» находится сразу после «Эха».
+3. «Луна» стоит последней.
+
+В каком порядке должны стоять книги?
+
+Напиши четыре названия через дефис.`,
+    answer: "пепел-эхо-тишина-луна",
+    reward: "Фрагмент III: LAST",
+    journal: "Порядок книг восстановлен. Третий фрагмент найден.",
+    success: "Одна из книг оказалась полой. Внутри лежал ещё один фрагмент."
+  },
+
+  moon: {
+    title: "THE MOON'S SECRET",
+    text: `На глобусе отмечены две точки.
+Между ними — огромное расстояние.
+
+Под глобусом лежит записка:
+
+«Место может измениться.
+Расстояние может вырасти.
+Но что остаётся неизменным,
+если кто-то хочет дать понять другому:
+он не исчез, даже когда его нет рядом?
+
+Это не место.
+Не время.
+И не расстояние».
+
+Как называется то, что остаётся?
+
+Ответь одним словом.`,
+    answer: "присутствие",
+    reward: "Фрагмент IV: PRESENCE",
+    journal: "Ты понял смысл послания. Четвёртый фрагмент найден.",
+    success: "Лунный символ на глобусе засветился. Ты нашёл главное."
+  },
+
+  door: {
+    title: "THE FINAL COMBINATION",
+    text: `На двери вырезаны слова:
+
+XI — HERE — LAST — PRESENCE
+
+Под ними надпись:
+
+«Не ищи новое слово.
+Не меняй порядок.
+Собери то, что уже нашёл».
+
+Введи четыре фрагмента подряд,
+разделяя их дефисами.
+
+Первый фрагмент — римское число.
+Остальные — слова.`,
+    answer: "xi-here-last-presence",
+    reward: "THE DOOR IS OPEN",
+    journal: "Финальная комбинация принята. Дверь открыта.",
+    success: "Замок открылся. За дверью начинается следующая глава."
+  }
+};
+
+let currentPuzzle = null;
+let solved = JSON.parse(localStorage.getItem("librarySolved") || "[]");
+let items = JSON.parse(localStorage.getItem("libraryItems") || "[]");
+
+function updateUI() {
+  document.getElementById("inventory").innerHTML =
+    items.length ? items.map(x => "✦ " + x).join("<br>") : "Пока пусто.";
+
+  document.getElementById("journal").innerHTML =
+    solved.length
+      ? solved.map(x => "✓ " + puzzles[x].journal).join("<br>")
+      : "Глава II началась. Осмотри комнату.";
+
+  ["clock","cipher","books","moon","door"].forEach(id => {
+    const button = document.getElementById(id);
+    button.disabled = solved.includes(id);
+    button.style.opacity = solved.includes(id) ? ".3" : "1";
+  });
+
+  if (solved.includes("door")) {
+    document.getElementById("message").textContent =
+      "Глава II завершена. Продолжение следует... ☾";
+  } else {
+    document.getElementById("message").textContent =
+      `Найдено фрагментов: ${solved.length} / 5`;
+  }
+}
+
+function openPuzzle(id) {
+  if (solved.includes(id)) {
+    document.getElementById("message").textContent =
+      "Эта загадка уже решена.";
+    return;
+  }
+
+  const order = ["clock","cipher","books","moon","door"];
+  const index = order.indexOf(id);
+
+  if (index > 0 && !solved.includes(order[index - 1])) {
+    document.getElementById("message").textContent =
+      "Кажется, сначала нужно разобраться с предыдущими уликами.";
+    return;
+  }
+
+  currentPuzzle = id;
+  const puzzle = puzzles[id];
+
+  document.getElementById("modal-title").textContent = puzzle.title;
+  document.getElementById("modal-text").textContent = puzzle.text;
+  document.getElementById("answer").value = "";
+  document.getElementById("result").textContent = "";
+  document.getElementById("modal").classList.add("open");
+}
+
+function closeModal() {
+  document.getElementById("modal").classList.remove("open");
+  currentPuzzle = null;
+}
+
+function checkAnswer() {
+  if (!currentPuzzle) return;
+
+  const input = document.getElementById("answer").value
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ");
+
+  const puzzle = puzzles[currentPuzzle];
+  const normalized = puzzle.answer.toLowerCase();
+
+  if (input === normalized) {
+    solved.push(currentPuzzle);
+    items.push(puzzle.reward);
+
+    localStorage.setItem("librarySolved", JSON.stringify(solved));
+    localStorage.setItem("libraryItems", JSON.stringify(items));
+
+    document.getElementById("result").textContent = puzzle.success;
+    document.getElementById("message").textContent = puzzle.success;
+
+    updateUI();
+
+    setTimeout(() => {
+      closeModal();
+    }, 1700);
+  } else {
+    document.getElementById("result").textContent =
+      "Не сходится. Проверь найденные улики ещё раз.";
+  }
+}
+
+document.getElementById("answer").addEventListener("keydown", e => {
+  if (e.key === "Enter") checkAnswer();
+});
+
+updateUI();
+</script>
+
+</body>
+</html>
